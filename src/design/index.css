@@ -1,0 +1,138 @@
+/**
+ * BLOGHUB Design Tokens → CSS Variables
+ * 由 src/design/tokens.ts 自动同步
+ * 严禁在本文件硬编码颜色 / 间距 / 字体
+ *
+ * 字体由 src/main.tsx 直接 import（绕过 Vite PostCSS @import 解析问题）
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  --bg-paper: #FDF9F3;
+  --bg-surface: #F8F5F0;
+  --bg-hover: #FEFAF5;
+  --text-primary: #2C2C2C;
+  --text-meta: #6B5E4A;
+  --accent-amber: #B56A1D;
+  --accent-red: #9E2A2A;
+  --accent-teal: #2A5C5C;
+  --border-soft: #EAE4DA;
+  --border-strong: #DCD3C6;
+
+  --radius-card: 2px;
+  --radius-control: 4px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+
+  --ease-standard: cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  --dur-fast: 150ms;
+  --dur-page: 250ms;
+
+  --font-serif: 'Cormorant Garamond', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg-paper: #1C1B1A;
+  --bg-surface: #252320;
+  --bg-hover: #2C2925;
+  --text-primary: #E6E0D4;
+  --text-meta: #9B8E7A;
+  --accent-amber: #D4843B;
+  --accent-red: #C24545;
+  --accent-teal: #4A8C8C;
+  --border-soft: #3A352F;
+  --border-strong: #544C42;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-paper);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--dur-page) var(--ease-standard),
+                color var(--dur-page) var(--ease-standard);
+  }
+
+  @media (max-width: 768px) {
+    html, body { font-size: 14px; }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  h1 { font-size: 32px; }
+  h2 { font-size: 20px; line-height: 1.3; }
+  @media (max-width: 768px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 18px; }
+  }
+
+  a {
+    color: var(--accent-amber);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--accent-amber);
+    color: var(--bg-paper);
+  }
+}
+
+@layer utilities {
+  .text-meta { color: var(--text-meta); font-size: 13px; }
+  .text-amber { color: var(--accent-amber); }
+  .text-red { color: var(--accent-red); }
+  .text-teal { color: var(--accent-teal); }
+
+  /* 章节大标题（专题页头等允许居中的场景） */
+  .text-display {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* 尊重 prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,28 @@
+# /etc/bloghub/api.env — bloghub-api systemd EnvironmentFile
+# 真实文件不应进 git；这里仅是模板
+
+# 数据库
+DATABASE_URL=postgresql+asyncpg://bloghub:STRONG_PASSWORD@127.0.0.1:5432/bloghub
+
+# JWT
+JWT_SECRET=USE-OPENSSL-RAND-HEX-32-TO-GENERATE
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_TTL_MIN=15
+REFRESH_TOKEN_TTL_DAY=30
+
+# CORS
+CORS_ORIGINS=https://admin.bloghub.thinkerhui.top,https://bloghub.thinkerhui.top
+
+# 引导 admin（首次启动自动创建；创建后改空也行）
+BOOTSTRAP_ADMIN_EMAIL=ops@bloghub.thinkerhui.top
+BOOTSTRAP_ADMIN_PASSWORD=STRONG_RANDOM_PASSWORD
+
+# 爬虫 runner（admin 控制台 start/stop 用）
+PYTHON_BIN=/root/bloghub/api/.venv/bin/python
+CRAWLER_REPO_ROOT=/root/bloghub
+LOG_DIR=/var/log/bloghub/crawl
+
+# ETL（crawler SQLite → Postgres）
+CRAWLER_SQLITE_PATH=/root/bloghub/bloghub.db
+
+DEBUG=false
